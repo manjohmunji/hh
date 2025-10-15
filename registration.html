@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CITEC HITM - Student Registration Form</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: transparent;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 28px;
+        margin-bottom: 5px;
+      }
+
+      .header p {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .form-container {
+        padding: 40px;
+      }
+
+      .form-section {
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-size: 20px;
+        color: #2a5298;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+
+      .form-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group.full-width {
+        width: 100%;
+      }
+
+      label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 14px;
+      }
+
+      label .required {
+        color: #e74c3c;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="date"],
+      input[type="password"],
+      select,
+      textarea {
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: all 0.3s;
+        font-family: inherit;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .radio-group,
+      .checkbox-group {
+        display: flex;
+        gap: 20px;
+        margin-top: 8px;
+      }
+
+      .radio-group label,
+      .checkbox-group label {
+        font-weight: normal;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      input[type="radio"],
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .error {
+        color: #e74c3c;
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .error.show {
+        display: block;
+      }
+
+      input.invalid,
+      select.invalid,
+      textarea.invalid {
+        border-color: #e74c3c;
+      }
+
+      input.valid,
+      select.valid,
+      textarea.valid {
+        border-color: #27ae60;
+      }
+
+      .submit-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 40px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+
+      .success-message {
+        background: #27ae60;
+        color: white;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        display: none;
+        text-align: center;
+      }
+
+      .success-message.show {
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .form-row {
+          flex-direction: column;
+        }
+
+        .form-container {
+          padding: 20px;
+        }
+
+        .header h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>CITEC HITM</h1>
+        <p>Student Registration Form</p>
+      </div>
+
+      <div class="form-container">
+        <div class="success-message" id="successMessage">
+          Registration Successful! Your application has been submitted.
+        </div>
+
+        <form id="registrationForm" novalidate>
+          <!-- Personal Information Section -->
+          <div class="form-section">
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName"
+                  >First Name <span class="required">*</span></label
+                >
+                <input type="text" id="firstName" name="firstName" required />
+                <span class="error" id="firstNameError"
+                  >Please enter your first name</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="lastName"
+                  >Last Name <span class="required">*</span></label
+                >
+                <input type="text" id="lastName" name="lastName" required />
+                <span class="error" id="lastNameError"
+                  >Please enter your last name</span
+                >
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dob"
+                  >Date of Birth <span class="required">*</span></label
+                >
+                <input type="date" id="dob" name="dob" required />
+                <span class="error" id="dobError"
+                  >Please enter a valid date of birth</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label>Gender <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label>
+                    <input type="radio" name="gender" value="male" required />
+                    Male
+                  </label>
+                  <label>
+                    <input type="radio" name="gender" value="female" /> Female
+                  </label>
+                  <label>
+                    <input type="radio" name="gender" value="other" /> Other
+                  </label>
+                </div>
+                <span class="error" id="genderError"
+                  >Please select your gender</span
+                >
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group full-width">
+                <label for="nationality"
+                  >Nationality <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="nationality"
+                  name="nationality"
+                  required
+                />
+                <span class="error" id="nationalityError"
+                  >Please enter your nationality</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Information Section -->
+          <div class="form-section">
+            <h2 class="section-title">Contact Information</h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email"
+                  >Email Address <span class="required">*</span></label
+                >
+                <input type="email" id="email" name="email" required />
+                <span class="error" id="emailError"
+                  >Please enter a valid email address</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="phone"
+                  >Phone Number <span class="required">*</span></label
+                >
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="e.g., 1234567890"
+                  required
+                />
+                <span class="error" id="phoneError"
+                  >Please enter a valid 10-digit phone number</span
+                >
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group full-width">
+                <label for="address"
+                  >Address <span class="required">*</span></label
+                >
+                <textarea id="address" name="address" required></textarea>
+                <span class="error" id="addressError"
+                  >Please enter your address</span
+                >
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City <span class="required">*</span></label>
+                <input type="text" id="city" name="city" required />
+                <span class="error" id="cityError">Please enter your city</span>
+              </div>
+
+              <div class="form-group">
+                <label for="postalCode">Postal Code</label>
+                <input type="text" id="postalCode" name="postalCode" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Information Section -->
+          <div class="form-section">
+            <h2 class="section-title">Academic Information</h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="program"
+                  >Program <span class="required">*</span></label
+                >
+                <select id="program" name="program" required>
+                  <option value="">Select a program</option>
+                  <option value="hotel-management">Hotel Management</option>
+                  <option value="tourism-management">Tourism Management</option>
+                  <option value="culinary-arts">Culinary Arts</option>
+                  <option value="hospitality-management">
+                    Hospitality Management
+                  </option>
+                  <option value="event-management">Event Management</option>
+                </select>
+                <span class="error" id="programError"
+                  >Please select a program</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="studyMode"
+                  >Mode of Study <span class="required">*</span></label
+                >
+                <select id="studyMode" name="studyMode" required>
+                  <option value="">Select mode</option>
+                  <option value="full-time">Full-time</option>
+                  <option value="part-time">Part-time</option>
+                  <option value="online">Online</option>
+                </select>
+                <span class="error" id="studyModeError"
+                  >Please select a mode of study</span
+                >
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group full-width">
+                <label for="previousEducation"
+                  >Previous Education <span class="required">*</span></label
+                >
+                <textarea
+                  id="previousEducation"
+                  name="previousEducation"
+                  placeholder="List your previous educational qualifications"
+                  required
+                ></textarea>
+                <span class="error" id="previousEducationError"
+                  >Please enter your previous education details</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Emergency Contact Section -->
+          <div class="form-section">
+            <h2 class="section-title">Emergency Contact</h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="emergencyName"
+                  >Contact Name <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="emergencyName"
+                  name="emergencyName"
+                  required
+                />
+                <span class="error" id="emergencyNameError"
+                  >Please enter emergency contact name</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="emergencyPhone"
+                  >Contact Phone <span class="required">*</span></label
+                >
+                <input
+                  type="tel"
+                  id="emergencyPhone"
+                  name="emergencyPhone"
+                  required
+                />
+                <span class="error" id="emergencyPhoneError"
+                  >Please enter a valid phone number</span
+                >
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group full-width">
+                <label for="relationship"
+                  >Relationship <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="relationship"
+                  name="relationship"
+                  placeholder="e.g., Parent, Guardian, Spouse"
+                  required
+                />
+                <span class="error" id="relationshipError"
+                  >Please enter relationship</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Setup Section -->
+          <div class="form-section">
+            <h2 class="section-title">Account Setup</h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password"
+                  >Password <span class="required">*</span></label
+                >
+                <input type="password" id="password" name="password" required />
+                <span class="error" id="passwordError"
+                  >Password must be at least 8 characters</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword"
+                  >Confirm Password <span class="required">*</span></label
+                >
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  required
+                />
+                <span class="error" id="confirmPasswordError"
+                  >Passwords do not match</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Terms and Conditions -->
+          <div class="form-section">
+            <div class="form-group">
+              <div class="checkbox-group">
+                <label>
+                  <input type="checkbox" id="terms" name="terms" required />
+                  I agree to the terms and conditions
+                  <span class="required">*</span>
+                </label>
+              </div>
+              <span class="error" id="termsError"
+                >You must agree to the terms and conditions</span
+              >
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Registration</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Get form and all input elements
+      const form = document.getElementById("registrationForm");
+      const successMessage = document.getElementById("successMessage");
+
+      // Validation functions
+      function validateRequired(field) {
+        const value = field.value.trim();
+        return value !== "";
+      }
+
+      function validateEmail(email) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailPattern.test(email);
+      }
+
+      function validatePhone(phone) {
+        const phonePattern = /^\d{10}$/;
+        return phonePattern.test(phone.replace(/\D/g, ""));
+      }
+
+      function validateDate(dateString) {
+        const date = new Date(dateString);
+        const today = new Date();
+        const age = today.getFullYear() - date.getFullYear();
+
+        // Check if date is valid and person is at least 16 years old
+        return date instanceof Date && !isNaN(date) && age >= 16 && age < 100;
+      }
+
+      function validatePassword(password) {
+        return password.length >= 8;
+      }
+
+      function validatePasswordMatch(password, confirmPassword) {
+        return password === confirmPassword;
+      }
+
+      // Show error message
+      function showError(fieldId, errorId, message) {
+        const field = document.getElementById(fieldId);
+        const error = document.getElementById(errorId);
+
+        field.classList.add("invalid");
+        field.classList.remove("valid");
+        error.textContent = message;
+        error.classList.add("show");
+      }
+
+      // Hide error message
+      function hideError(fieldId, errorId) {
+        const field = document.getElementById(fieldId);
+        const error = document.getElementById(errorId);
+
+        field.classList.remove("invalid");
+        field.classList.add("valid");
+        error.classList.remove("show");
+      }
+
+      // Validate individual field
+      function validateField(
+        fieldId,
+        errorId,
+        validationFunction,
+        errorMessage
+      ) {
+        const field = document.getElementById(fieldId);
+
+        if (validationFunction(field)) {
+          hideError(fieldId, errorId);
+          return true;
+        } else {
+          showError(fieldId, errorId, errorMessage);
+          return false;
+        }
+      }
+
+      // Real-time validation
+      document
+        .getElementById("firstName")
+        .addEventListener("blur", function () {
+          validateField(
+            "firstName",
+            "firstNameError",
+            validateRequired,
+            "Please enter your first name"
+          );
+        });
+
+      document.getElementById("lastName").addEventListener("blur", function () {
+        validateField(
+          "lastName",
+          "lastNameError",
+          validateRequired,
+          "Please enter your last name"
+        );
+      });
+
+      document.getElementById("dob").addEventListener("blur", function () {
+        const dobField = document.getElementById("dob");
+        if (validateDate(dobField.value)) {
+          hideError("dob", "dobError");
+        } else {
+          showError("dob", "dobError", "You must be at least 16 years old");
+        }
+      });
+
+      document
+        .getElementById("nationality")
+        .addEventListener("blur", function () {
+          validateField(
+            "nationality",
+            "nationalityError",
+            validateRequired,
+            "Please enter your nationality"
+          );
+        });
+
+      document.getElementById("email").addEventListener("blur", function () {
+        const emailField = document.getElementById("email");
+        if (validateEmail(emailField.value)) {
+          hideError("email", "emailError");
+        } else {
+          showError(
+            "email",
+            "emailError",
+            "Please enter a valid email address"
+          );
+        }
+      });
+
+      document.getElementById("phone").addEventListener("blur", function () {
+        const phoneField = document.getElementById("phone");
+        if (validatePhone(phoneField.value)) {
+          hideError("phone", "phoneError");
+        } else {
+          showError(
+            "phone",
+            "phoneError",
+            "Please enter a valid 10-digit phone number"
+          );
+        }
+      });
+
+      document.getElementById("address").addEventListener("blur", function () {
+        validateField(
+          "address",
+          "addressError",
+          validateRequired,
+          "Please enter your address"
+        );
+      });
+
+      document.getElementById("city").addEventListener("blur", function () {
+        validateField(
+          "city",
+          "cityError",
+          validateRequired,
+          "Please enter your city"
+        );
+      });
+
+      document
+        .getElementById("program")
+        .addEventListener("change", function () {
+          validateField(
+            "program",
+            "programError",
+            validateRequired,
+            "Please select a program"
+          );
+        });
+
+      document
+        .getElementById("studyMode")
+        .addEventListener("change", function () {
+          validateField(
+            "studyMode",
+            "studyModeError",
+            validateRequired,
+            "Please select a mode of study"
+          );
+        });
+
+      document
+        .getElementById("previousEducation")
+        .addEventListener("blur", function () {
+          validateField(
+            "previousEducation",
+            "previousEducationError",
+            validateRequired,
+            "Please enter your previous education details"
+          );
+        });
+
+      document
+        .getElementById("emergencyName")
+        .addEventListener("blur", function () {
+          validateField(
+            "emergencyName",
+            "emergencyNameError",
+            validateRequired,
+            "Please enter emergency contact name"
+          );
+        });
+
+      document
+        .getElementById("emergencyPhone")
+        .addEventListener("blur", function () {
+          const emergencyPhoneField = document.getElementById("emergencyPhone");
+          if (validatePhone(emergencyPhoneField.value)) {
+            hideError("emergencyPhone", "emergencyPhoneError");
+          } else {
+            showError(
+              "emergencyPhone",
+              "emergencyPhoneError",
+              "Please enter a valid 10-digit phone number"
+            );
+          }
+        });
+
+      document
+        .getElementById("relationship")
+        .addEventListener("blur", function () {
+          validateField(
+            "relationship",
+            "relationshipError",
+            validateRequired,
+            "Please enter relationship"
+          );
+        });
+
+      document.getElementById("password").addEventListener("blur", function () {
+        const passwordField = document.getElementById("password");
+        if (validatePassword(passwordField.value)) {
+          hideError("password", "passwordError");
+        } else {
+          showError(
+            "password",
+            "passwordError",
+            "Password must be at least 8 characters"
+          );
+        }
+      });
+
+      document
+        .getElementById("confirmPassword")
+        .addEventListener("blur", function () {
+          const password = document.getElementById("password").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+          if (validatePasswordMatch(password, confirmPassword)) {
+            hideError("confirmPassword", "confirmPasswordError");
+          } else {
+            showError(
+              "confirmPassword",
+              "confirmPasswordError",
+              "Passwords do not match"
+            );
+          }
+        });
+
+      // Gender validation
+      function validateGender() {
+        const genderInputs = document.querySelectorAll('input[name="gender"]');
+        const genderError = document.getElementById("genderError");
+        let isChecked = false;
+
+        genderInputs.forEach((input) => {
+          if (input.checked) {
+            isChecked = true;
+          }
+        });
+
+        if (isChecked) {
+          genderError.classList.remove("show");
+          return true;
+        } else {
+          genderError.classList.add("show");
+          return false;
+        }
+      }
+
+      // Terms validation
+      function validateTerms() {
+        const terms = document.getElementById("terms");
+        const termsError = document.getElementById("termsError");
+
+        if (terms.checked) {
+          termsError.classList.remove("show");
+          return true;
+        } else {
+          termsError.classList.add("show");
+          return false;
+        }
+      }
+
+      // Form submission
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Validate all fields
+        let isValid = true;
+
+        // Personal Information
+        isValid &= validateField(
+          "firstName",
+          "firstNameError",
+          validateRequired,
+          "Please enter your first name"
+        );
+        isValid &= validateField(
+          "lastName",
+          "lastNameError",
+          validateRequired,
+          "Please enter your last name"
+        );
+        isValid &= validateField(
+          "nationality",
+          "nationalityError",
+          validateRequired,
+          "Please enter your nationality"
+        );
+
+        const dobField = document.getElementById("dob");
+        if (!validateDate(dobField.value)) {
+          showError("dob", "dobError", "You must be at least 16 years old");
+          isValid = false;
+        } else {
+          hideError("dob", "dobError");
+        }
+
+        isValid &= validateGender();
+
+        // Contact Information
+        const emailField = document.getElementById("email");
+        if (!validateEmail(emailField.value)) {
+          showError(
+            "email",
+            "emailError",
+            "Please enter a valid email address"
+          );
+          isValid = false;
+        } else {
+          hideError("email", "emailError");
+        }
+
+        const phoneField = document.getElementById("phone");
+        if (!validatePhone(phoneField.value)) {
+          showError(
+            "phone",
+            "phoneError",
+            "Please enter a valid 10-digit phone number"
+          );
+          isValid = false;
+        } else {
+          hideError("phone", "phoneError");
+        }
+
+        isValid &= validateField(
+          "address",
+          "addressError",
+          validateRequired,
+          "Please enter your address"
+        );
+        isValid &= validateField(
+          "city",
+          "cityError",
+          validateRequired,
+          "Please enter your city"
+        );
+
+        // Academic Information
+        isValid &= validateField(
+          "program",
+          "programError",
+          validateRequired,
+          "Please select a program"
+        );
+        isValid &= validateField(
+          "studyMode",
+          "studyModeError",
+          validateRequired,
+          "Please select a mode of study"
+        );
+        isValid &= validateField(
+          "previousEducation",
+          "previousEducationError",
+          validateRequired,
+          "Please enter your previous education details"
+        );
+
+        // Emergency Contact
+        isValid &= validateField(
+          "emergencyName",
+          "emergencyNameError",
+          validateRequired,
+          "Please enter emergency contact name"
+        );
+
+        const emergencyPhoneField = document.getElementById("emergencyPhone");
+        if (!validatePhone(emergencyPhoneField.value)) {
+          showError(
+            "emergencyPhone",
+            "emergencyPhoneError",
+            "Please enter a valid 10-digit phone number"
+          );
+          isValid = false;
+        } else {
+          hideError("emergencyPhone", "emergencyPhoneError");
+        }
+
+        isValid &= validateField(
+          "relationship",
+          "relationshipError",
+          validateRequired,
+          "Please enter relationship"
+        );
+
+        // Password
+        const passwordField = document.getElementById("password");
+        if (!validatePassword(passwordField.value)) {
+          showError(
+            "password",
+            "passwordError",
+            "Password must be at least 8 characters"
+          );
+          isValid = false;
+        } else {
+          hideError("password", "passwordError");
+        }
+
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+        if (!validatePasswordMatch(password, confirmPassword)) {
+          showError(
+            "confirmPassword",
+            "confirmPasswordError",
+            "Passwords do not match"
+          );
+          isValid = false;
+        } else {
+          hideError("confirmPassword", "confirmPasswordError");
+        }
+
+        // Terms
+        isValid &= validateTerms();
+
+        // If form is valid, submit it
+        if (isValid) {
+          successMessage.classList.add("show");
+          form.reset();
+
+          // Remove all valid/invalid classes
+          const inputs = form.querySelectorAll("input, select, textarea");
+          inputs.forEach((input) => {
+            input.classList.remove("valid", "invalid");
+          });
+
+          // Scroll to top to show success message
+          window.scrollTo({ top: 0, behavior: "smooth" });
+
+          // Hide success message after 5 seconds
+          setTimeout(function () {
+            successMessage.classList.remove("show");
+          }, 5000);
+
+          console.log("Form submitted successfully!");
+          // Here you would normally send the data to a server
+        } else {
+          // Scroll to first error
+          const firstError = document.querySelector(".error.show");
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
